@@ -35,6 +35,9 @@ const photos = [
   },
   { file: "WhatsApp Image 2026-11-10 at 22.51.57 (1).jpeg", name: "pergola-led-dusk" },
   { file: "WhatsApp Image 2026-11-10 at 23.22.24.jpeg", name: "door-charcoal-double" },
+  { file: "WhatsApp Image 2026-11-19 at 22.20.57.jpeg", name: "gate-wood-effect-slats" },
+  { file: "WhatsApp Image 2026-11-19 at 22.20.58.jpeg", name: "gazebo-stained-polycarbonate" },
+  { file: "WhatsApp Image 2026-11-19 at 22.26.26.jpeg", name: "staircase-wrought-iron-railing" },
 ];
 
 for (const p of photos) {

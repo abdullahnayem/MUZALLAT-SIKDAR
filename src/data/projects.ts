@@ -181,6 +181,85 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "wood-effect-slatted-gate",
+    title: {
+      en: "Wood-Effect Slatted Gate",
+      ar: "بوابة بشرائح بمظهر الخشب",
+    },
+    summary: {
+      en: "A tall entrance gate made of vertical wood-effect slats on a dark metal frame, with a long pull handle.",
+      ar: "بوابة مدخل عالية من شرائح رأسية بمظهر الخشب على إطار معدني داكن مع مقبض سحب طويل.",
+    },
+    service: "stage-doors",
+    alsoServices: ["steel-structures"],
+    image: "realGateWoodSlats",
+    features: {
+      en: [
+        "Vertical wood-effect slats",
+        "Dark metal frame",
+        "Long vertical pull handle",
+      ],
+      ar: [
+        "شرائح رأسية بمظهر الخشب",
+        "إطار معدني داكن",
+        "مقبض سحب رأسي طويل",
+      ],
+    },
+  },
+  {
+    slug: "stained-polycarbonate-gazebo",
+    title: {
+      en: "Garden Gazebo with Coloured Roof Panels",
+      ar: "جلسة حديقة بسقف ملوّن",
+    },
+    summary: {
+      en: "An octagonal garden gazebo with a multicoloured translucent roof, decorative scroll panels and wall lanterns.",
+      ar: "جلسة حديقة ثمانية الأضلاع بسقف شفاف متعدد الألوان وألواح زخرفية بنقوش حلزونية وفوانيس جدارية.",
+    },
+    service: "pergola-solutions",
+    alsoServices: ["steel-structures"],
+    image: "realGazeboStained",
+    features: {
+      en: [
+        "Octagonal plan with a pitched, multicoloured translucent roof",
+        "Decorative scroll-pattern side panels",
+        "Wall-mounted lanterns",
+        "Tiled raised base",
+      ],
+      ar: [
+        "مخطط ثماني الأضلاع بسقف مائل شفاف متعدد الألوان",
+        "ألواح جانبية زخرفية بنقوش حلزونية",
+        "فوانيس مثبتة على الأعمدة",
+        "قاعدة مرتفعة مكسوة بالبلاط",
+      ],
+    },
+  },
+  {
+    slug: "curved-staircase-metal-railing",
+    title: {
+      en: "Curved Staircase Metal Railing",
+      ar: "درابزين معدني لدرج منحنٍ",
+    },
+    summary: {
+      en: "A black metal balustrade with decorative rosettes and a timber-effect handrail, following the curve of an interior staircase.",
+      ar: "درابزين معدني أسود بوردات زخرفية ومسند يد بمظهر الخشب، يتبع انحناء درج داخلي.",
+    },
+    service: "steel-structures",
+    image: "realStaircaseRailing",
+    features: {
+      en: [
+        "Black metal balusters with decorative rosettes",
+        "Timber-effect handrail following the curve",
+        "Square newel posts with capped tops",
+      ],
+      ar: [
+        "قوائم معدنية سوداء بوردات زخرفية",
+        "مسند يد بمظهر الخشب يتبع المنحنى",
+        "أعمدة بداية مربعة بقمم مغطاة",
+      ],
+    },
+  },
 ];
 
 export const getProject = (slug: string) =>

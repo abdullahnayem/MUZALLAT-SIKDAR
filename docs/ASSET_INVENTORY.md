@@ -24,6 +24,9 @@ About page and homepage.
 | `…at 22.51.58.jpeg` | `parking-barrel-vault.webp` (plates blurred) | Curved barrel-vault parking shade | `curved-roof-parking-shade` |
 | `…at 22.51.57 (1).jpeg` (640×640, low-res) | `pergola-led-dusk.webp` | Slatted pergola with LED lighting | `slatted-pergola-led-lighting` |
 | `…at 23.22.24.jpeg` | `door-charcoal-double.webp` | Charcoal double door, frosted glass slats | `custom-charcoal-door` |
+| `…2026-11-19 at 22.20.57.jpeg` | `gate-wood-effect-slats.webp` | Tall gate of vertical wood-effect slats on a dark metal frame | `wood-effect-slatted-gate` |
+| `…2026-11-19 at 22.20.58.jpeg` | `gazebo-stained-polycarbonate.webp` | Octagonal garden gazebo, multicoloured translucent roof, scroll panels | `stained-polycarbonate-gazebo` |
+| `…2026-11-19 at 22.26.26.jpeg` | `staircase-wrought-iron-railing.webp` | Curved interior staircase, black metal balustrade, timber-effect handrail (site still under finishing work) | `curved-staircase-metal-railing` |
 
 ## 3. Real company videos (`public/videos/`)
 
@@ -33,6 +36,12 @@ Click-to-play only (nothing downloads until pressed), muted, poster fallback. Ga
 |---|---|---|
 | `WhatsApp Video 2026-11-10 at 23.03.56.mp4` (6.5 s) | `dome-stained-polycarbonate.mp4` + `-poster.webp` | Coloured-panel dome gazebo |
 | `WhatsApp Video 2026-11-10 at 22.51.19.mp4` (40 s → trimmed to 24 s) | `entrance-wood-ceiling.mp4` + `-poster.webp` | Covered entrance, wood-effect ceiling. Phone number is burned into the footage, so it is not used as a hero. |
+
+| `WhatsApp Video 2026-11-19 at 22.20.57 (1).mp4` (17 s → trimmed to 8.6 s, landscape 848×478) | `carport-laser-cut-led-night.mp4` + `-poster.webp` | Night walk-through of a carport with LED roof edges and laser-cut column panels. Trimmed because the phone was turned sideways after ~9 s. |
+| `WhatsApp Video 2026-11-19 at 22.20.57.mp4` (22.9 s, portrait 720×1280 → 540×960) | `glass-roof-steel-frame.mp4` + `-poster.webp` | Glass roof on a black steel frame with recessed downlights |
+
+Videos are encoded with `scripts/optimize-video.swift` (macOS AVFoundation, no ffmpeg; audio dropped); posters are
+converted from its PNG output to WebP with sharp.
 
 ## 4. AI-generated illustrative images (`public/images/ai-generated/`)
 

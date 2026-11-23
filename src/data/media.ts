@@ -87,6 +87,27 @@ export const media = {
     "Charcoal double door with frosted glass slats and cast medallions",
     "باب مزدوج فحمي اللون بشرائح زجاج مصنفر وميداليات مصبوبة",
   ),
+  realGateWoodSlats: real(
+    "gate-wood-effect-slats",
+    1512,
+    2016,
+    "Wood-effect vertical slatted gate on a dark metal frame with a long pull handle",
+    "بوابة بشرائح رأسية بمظهر الخشب على إطار معدني داكن مع مقبض سحب طويل",
+  ),
+  realGazeboStained: real(
+    "gazebo-stained-polycarbonate",
+    1200,
+    1600,
+    "Octagonal garden gazebo with a multicoloured translucent roof and decorative scroll panels",
+    "جلسة حديقة (جازيبو) ثمانية الأضلاع بسقف شفاف متعدد الألوان وألواح زخرفية بنقوش حلزونية",
+  ),
+  realStaircaseRailing: real(
+    "staircase-wrought-iron-railing",
+    1200,
+    1600,
+    "Curved staircase with a black metal balustrade and a dark timber-effect handrail",
+    "درج منحنٍ بدرابزين معدني أسود ومسند يد داكن بمظهر الخشب",
+  ),
 
   // ───────── AI-generated illustrative images ─────────
   heroGarden: ai(
