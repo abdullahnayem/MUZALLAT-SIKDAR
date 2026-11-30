@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MUZALLAT SIKDAR | مظلات سيكدار</title>
+    <!--
+      The site lives under /en/ and /ar/. A static host has no server to pick the language,
+      so this page does it: Arabic browsers go to /ar/, everyone else to /en/.
+      Without JavaScript the meta refresh sends visitors to /en/.
+    -->
+    <script>
+      (function () {
+        var langs = (navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ""]);
+        var locale = "en";
+        for (var i = 0; i < langs.length; i++) {
+          var l = String(langs[i]).toLowerCase();
+          if (l.indexOf("ar") === 0) { locale = "ar"; break; }
+          if (l.indexOf("en") === 0) break;
+        }
+        location.replace("/" + locale + "/" + location.search + location.hash);
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <link rel="canonical" href="https://muzallatsikdar.com/en/" />
+    <link rel="alternate" hreflang="en" href="https://muzallatsikdar.com/en/" />
+    <link rel="alternate" hreflang="ar" href="https://muzallatsikdar.com/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://muzallatsikdar.com/en/" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        background: #070707; color: #f5f0e6; font-family: system-ui, sans-serif; }
+      a { color: #c9a24b; margin: 0 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> <a href="/ar/" lang="ar">العربية</a></p>
+  </body>
+</html>

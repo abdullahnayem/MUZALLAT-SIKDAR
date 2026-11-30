@@ -106,7 +106,7 @@ export default async function LocaleLayout({
     "@id": absoluteUrl("/#business"),
     name: site.name,
     alternateName: site.nameAr,
-    url: absoluteUrl(`/${locale}`),
+    url: absoluteUrl(`/${locale}/`),
     telephone: "+96599039678",
     logo: absoluteUrl("/images/brand/logo.png"),
     image: absoluteUrl("/images/brand/logo.png"),

@@ -14,11 +14,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Static export for GitHub Pages: `next build` writes the whole site to ./out.
+  output: "export",
+  // Every page becomes <route>/index.html, which GitHub Pages serves at <route>/.
+  trailingSlash: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // No image server on a static host; images are pre-optimized WebP (npm run assets).
+    unoptimized: true,
     qualities: [75, 90],
   },
-  poweredByHeader: false,
   experimental: {
     // Real 404 status for any unmatched URL (the root layout sits under the [locale] segment).
     globalNotFound: true,

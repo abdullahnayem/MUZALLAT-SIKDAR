@@ -3,9 +3,12 @@ import { media } from "@/data/media";
 import { site } from "@/data/site";
 import { routing } from "@/i18n/routing";
 
-/** `/en` + `/about` -> `/en/about`; `/en` for the home page. */
+/**
+ * `/en` + `/about` -> `/en/about/`; `/en/` for the home page.
+ * Trailing slash matches `trailingSlash: true` (static export: every page is a folder index.html).
+ */
 export function localePath(locale: string, path: string): string {
-  return `/${locale}${path === "/" ? "" : path}`;
+  return `/${locale}${path === "/" ? "" : path}/`;
 }
 
 export function absoluteUrl(path: string): string {

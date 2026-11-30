@@ -274,7 +274,6 @@
     "play": "Play",
     "viewImage": "View larger image"
   },
-  
   "blogPage": {
     "heroTitle": "Blog",
     "heroSubtitle": "Practical guidance on shade, structures and outdoor design.",
@@ -315,6 +314,9 @@
       "errorTitle": "We couldn't send your message",
       "errorText": "The online form is not available right now. Please contact us directly by phone or WhatsApp.",
       "whatsappFallback": "Send on WhatsApp instead",
+      "whatsappReadyTitle": "Continue in WhatsApp",
+      "whatsappReadyText": "Your message is ready in WhatsApp. Press send there and it will reach us directly.",
+      "whatsappReopen": "Open WhatsApp again",
       "whatsappPrefill": "Hello MUZALLAT SIKDAR, I would like to enquire about: {service}.\nName: {name}\nPhone: {phone}\n{message}"
     }
   },
