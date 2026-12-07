@@ -23,6 +23,14 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     qualities: [75, 90],
   },
+  // `next dev` does not serve public/index.html at "/", so mirror its default (English)
+  // redirect locally. Redirects are unsupported by `output: "export"`, so dev only: the
+  // deployed site relies on public/index.html, which also picks Arabic for Arabic browsers.
+  ...(process.env.NODE_ENV === "development" && {
+    async redirects() {
+      return [{ source: "/", destination: "/en/", permanent: false }];
+    },
+  }),
   experimental: {
     // Real 404 status for any unmatched URL (the root layout sits under the [locale] segment).
     globalNotFound: true,
