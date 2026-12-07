@@ -327,7 +327,8 @@
     "company": "Company",
     "contact": "Contact",
     "rights": "All rights reserved.",
-    "madeIn": "Kuwait"
+    "madeIn": "Kuwait",
+    "developer": "Website developer:"
   },
   "error": {
     "title": "Something went wrong",

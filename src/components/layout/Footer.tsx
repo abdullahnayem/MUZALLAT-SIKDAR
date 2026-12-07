@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { services } from "@/data/services";
-import { site } from "@/data/site";
+import { developer, site } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/localize";
 
@@ -100,9 +100,24 @@ export async function Footer() {
           </div>
         </div>
 
-        <p className="pt-8 text-sm text-mist">
-          © {new Date().getFullYear()} {locale === "ar" ? site.nameAr : site.name}. {t("rights")}
-        </p>
+        <div className="flex flex-col gap-3 pt-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {locale === "ar" ? site.nameAr : site.name}. {t("rights")}
+          </p>
+          <p className="flex flex-wrap items-center gap-x-2">
+            {t("developer")}
+            <a
+              href={developer.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t("developer")} WhatsApp ${developer.whatsappDisplay}`}
+              className="inline-flex items-center gap-2 py-1 transition-colors hover:text-gold"
+            >
+              <WhatsAppIcon className="size-4" />
+              <span dir="ltr">{developer.whatsappDisplay}</span>
+            </a>
+          </p>
+        </div>
       </Container>
     </footer>
   );

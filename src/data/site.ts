@@ -29,6 +29,12 @@ export const site = {
   },
 } as const;
 
+/** Website developer credit (shown in the footer). */
+export const developer = {
+  whatsappDisplay: "+880 1765 789104",
+  whatsappHref: "https://wa.me/8801765789104",
+} as const;
+
 /** WhatsApp link, optionally with a prefilled message. */
 export function whatsappLink(message?: string): string {
   return message
