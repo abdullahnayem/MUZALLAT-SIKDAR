@@ -6,6 +6,9 @@ import { site } from "@/data/site";
 import { routing } from "@/i18n/routing";
 import { localePath } from "@/lib/seo";
 
+// Generated once at build time (static export).
+export const dynamic = "force-static";
+
 const staticPaths = ["/", "/about", "/services", "/projects", "/gallery", "/blog", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

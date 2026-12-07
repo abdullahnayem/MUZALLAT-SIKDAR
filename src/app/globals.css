@@ -30,13 +30,16 @@ html[lang="ar"] {
   --font-display: var(--font-arabic), Tahoma, Arial, ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
-  background: var(--color-ivory);
-  color: var(--color-charcoal);
-  font-family: var(--font-sans);
-  line-height: 1.65;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+/* In the base layer so utility classes on <body> (e.g. bg-ink on the 404 page) can override it. */
+@layer base {
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
 }
 
 :focus-visible {

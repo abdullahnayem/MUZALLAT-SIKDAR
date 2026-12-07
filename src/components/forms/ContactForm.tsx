@@ -12,7 +12,15 @@ import {
   type FieldName,
 } from "@/lib/validation";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "error" | "whatsapp";
+
+/**
+ * The site is a static export (GitHub Pages), so there is no server route to post to.
+ * Set NEXT_PUBLIC_CONTACT_ENDPOINT at build time to any HTTPS form endpoint that accepts a
+ * JSON POST from the browser (CORS enabled). It ships in the public bundle, so only use an
+ * endpoint meant for that. Unset: the form hands the message over to WhatsApp, prefilled.
+ */
+const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
 const empty: ContactInput = {
   name: "",
@@ -77,12 +85,34 @@ export function ContactForm({
       return;
     }
 
+    // Honeypot filled in: a bot. Pretend success without sending anything.
+    if (values.website) {
+      setStatus("success");
+      return;
+    }
+
+    if (!contactEndpoint) {
+      // Opened synchronously inside the submit handler so popup blockers allow it.
+      window.open(whatsappHref, "_blank", "noopener,noreferrer");
+      setStatus("whatsapp");
+      return;
+    }
+
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(contactEndpoint, {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(values),
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          phone: values.phone.trim(),
+          email: values.email.trim(),
+          service: values.service,
+          message: values.message.trim(),
+          source: "muzallat-sikdar-website",
+          submittedAt: new Date().toISOString(),
+        }),
+        signal: AbortSignal.timeout(10_000),
       });
       if (res.ok) {
         setStatus("success");
@@ -93,6 +123,28 @@ export function ContactForm({
     } catch {
       setStatus("error");
     }
+  }
+
+  if (status === "whatsapp") {
+    return (
+      <div
+        role="status"
+        className="border border-gold-deep/40 bg-white p-8 text-center sm:p-12"
+      >
+        <WhatsAppIcon className="mx-auto size-12" />
+        <h3 className="display mt-5 text-3xl">{t("whatsappReadyTitle")}</h3>
+        <p className="mt-3 text-stone">{t("whatsappReadyText")}</p>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 bg-[#1f9d55] px-5 py-2 text-sm font-semibold text-white"
+        >
+          <WhatsAppIcon bare className="size-5" />
+          {t("whatsappReopen")}
+        </a>
+      </div>
+    );
   }
 
   if (status === "success") {

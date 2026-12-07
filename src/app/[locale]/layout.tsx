@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { localeDir, routing } from "@/i18n/routing";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, localePath } from "@/lib/seo";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -125,7 +125,7 @@ export default async function LocaleLayout({
     name: isAr ? site.nameAr : site.name,
     alternateName: isAr ? site.name : site.nameAr,
     description: (await getTranslations({ locale, namespace: "meta" }))("home.description"),
-    url: absoluteUrl(`/${locale}`),
+    url: absoluteUrl(localePath(locale, "/")),
     telephone: "+96599039678",
     logo: absoluteUrl("/images/brand/logo.png"),
     image: absoluteUrl("/images/brand/logo.png"),
@@ -148,7 +148,7 @@ export default async function LocaleLayout({
         itemOffered: {
           "@type": "Service",
           name: isAr ? s.title.ar : s.title.en,
-          url: absoluteUrl(`/${locale}/services/${s.slug}`),
+          url: absoluteUrl(localePath(locale, `/services/${s.slug}`)),
         },
       })),
     },
@@ -157,7 +157,7 @@ export default async function LocaleLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": absoluteUrl("/#website"),
-    url: absoluteUrl(`/${locale}`),
+    url: absoluteUrl(localePath(locale, "/")),
     name: isAr ? site.nameAr : site.name,
     inLanguage: locale,
     publisher: { "@id": absoluteUrl("/#business") },

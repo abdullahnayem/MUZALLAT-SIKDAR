@@ -9,8 +9,9 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · next-intl · lucide-
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000  (redirects to /en)
-npm run build && npm start
+npm run dev          # http://localhost:3000/en
+npm run build        # static export to ./out
+npx serve out        # preview the exported site locally
 npm run lint
 ```
 
@@ -19,7 +20,17 @@ Copy `.env.example` to `.env.local` and set:
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Production URL: canonical links, sitemap, Open Graph, structured data |
-| `CONTACT_WEBHOOK_URL` | Where the contact form posts its JSON. If unset the form reports honestly that it could not send and offers a WhatsApp fallback; it never fakes success. |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional. HTTPS endpoint (CORS enabled) the contact form posts its JSON to, straight from the browser. Unset: the form opens WhatsApp with the message prefilled. |
+
+## Deploy (GitHub Pages)
+
+The site is a fully static export (`output: "export"`), hosted on GitHub Pages at https://muzallatsikdar.com.
+
+- Every push to `main` runs `.github/workflows/deploy.yml`: `npm ci` → `npm run build` → publish `out/`.
+- Repository Settings → Pages → Source must be **GitHub Actions**; custom domain `muzallatsikdar.com` with **Enforce HTTPS**.
+- DNS: apex `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` `CNAME` → `abdullahnayem.github.io`.
+- `public/index.html` sends `/` to `/en/` or `/ar/` (browser language); there is no server, middleware or API route.
+- To use a form endpoint instead of WhatsApp, add the repository variable `NEXT_PUBLIC_CONTACT_ENDPOINT` (Settings → Secrets and variables → Actions → Variables) and re-run the workflow.
 
 ## Where things live
 
@@ -33,7 +44,7 @@ Copy `.env.example` to `.env.local` and set:
 | Blog articles | `src/data/blog.ts` |
 | Testimonials (section hidden while empty) | `src/data/testimonials.ts` |
 | UI strings | `messages/en.json`, `messages/ar.json` |
-| Contact form + API | `src/components/forms/ContactForm.tsx`, `src/app/api/contact/route.ts` |
+| Contact form | `src/components/forms/ContactForm.tsx` |
 | Asset pipeline | `scripts/optimize-assets.mjs` (`npm run assets`) |
 | Asset inventory | `docs/ASSET_INVENTORY.md` |
 
