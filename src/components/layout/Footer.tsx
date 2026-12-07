@@ -100,7 +100,9 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-1 pt-8 text-sm text-mist">
+        {/* Credit sits at the end of the row; sm:pe-16 / lg:pe-12 clear the fixed 48px call/WhatsApp
+            buttons (24px from the edge) so they never cover it. Stacked on mobile. */}
+        <div className="flex flex-col gap-1 pt-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between sm:pe-16 lg:pe-12">
           <p>
             © {new Date().getFullYear()} {locale === "ar" ? site.nameAr : site.name}. {t("rights")}
           </p>
