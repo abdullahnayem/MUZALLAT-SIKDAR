@@ -31,8 +31,13 @@ export const site = {
 
 /** Website developer credit (shown in the footer). */
 export const developer = {
-  whatsappDisplay: "+880 1765 789104",
-  whatsappHref: "https://wa.me/8801765789104",
+  name: "Abdullah Md. Nayem",
+  whatsappNumber: "8801765789104",
+  /** Prefilled so the developer knows the chat comes from this site. */
+  message: {
+    en: "Hi, I saw the MUZALLAT SIKDAR website and would like to talk about a project.",
+    ar: "مرحباً، شاهدت موقع مظلات سيكدار وأرغب في التحدث عن مشروع.",
+  } satisfies L,
 } as const;
 
 /** WhatsApp link, optionally with a prefilled message. */

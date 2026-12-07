@@ -100,21 +100,21 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 pt-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1 pt-8 text-sm text-mist">
           <p>
             © {new Date().getFullYear()} {locale === "ar" ? site.nameAr : site.name}. {t("rights")}
           </p>
           <p className="flex flex-wrap items-center gap-x-2">
             {t("developer")}
             <a
-              href={developer.whatsappHref}
+              href={`https://wa.me/${developer.whatsappNumber}?text=${encodeURIComponent(pick(developer.message, locale))}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${t("developer")} WhatsApp ${developer.whatsappDisplay}`}
-              className="inline-flex items-center gap-2 py-1 transition-colors hover:text-gold"
+              aria-label={t("developerLabel", { name: developer.name })}
+              className="inline-flex items-center gap-2 py-1 font-medium text-ivory transition-colors hover:text-gold"
             >
               <WhatsAppIcon className="size-4" />
-              <span dir="ltr">{developer.whatsappDisplay}</span>
+              <span dir="ltr">{developer.name}</span>
             </a>
           </p>
         </div>

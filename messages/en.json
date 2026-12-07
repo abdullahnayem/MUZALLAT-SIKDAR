@@ -328,7 +328,8 @@
     "contact": "Contact",
     "rights": "All rights reserved.",
     "madeIn": "Kuwait",
-    "developer": "Website developer:"
+    "developer": "Website by",
+    "developerLabel": "Website by {name}, opens WhatsApp"
   },
   "error": {
     "title": "Something went wrong",
