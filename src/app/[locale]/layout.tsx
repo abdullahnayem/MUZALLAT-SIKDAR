@@ -74,7 +74,24 @@ export async function generateMetadata({
     metadataBase: new URL(site.url),
     title: { default: t("home.title"), template: `%s | ${t("siteName")}` },
     applicationName: t("siteName"),
-    robots: { index: true, follow: true },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    verification: {
+      google: site.verification.google,
+      other: site.verification.bing ? { "msvalidate.01": site.verification.bing } : undefined,
+    },
+    formatDetection: { telephone: true, email: false, address: false },
+    // Local-SEO hints (used by Bing and some directories).
+    other: { "geo.region": "KW", "geo.placename": "Kuwait" },
   };
 }
 
@@ -100,19 +117,50 @@ export default async function LocaleLayout({
       ? notoArabic.variable
       : `${cormorant.variable} ${montserrat.variable}`;
 
-  const localBusiness = {
+  const isAr = locale === "ar";
+  const business = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": absoluteUrl("/#business"),
-    name: site.name,
-    alternateName: site.nameAr,
+    name: isAr ? site.nameAr : site.name,
+    alternateName: isAr ? site.name : site.nameAr,
+    description: (await getTranslations({ locale, namespace: "meta" }))("home.description"),
     url: absoluteUrl(`/${locale}`),
     telephone: "+96599039678",
     logo: absoluteUrl("/images/brand/logo.png"),
     image: absoluteUrl("/images/brand/logo.png"),
-    areaServed: { "@type": "Country", name: "Kuwait" },
+    areaServed: { "@type": "Country", name: isAr ? site.country.ar : site.country.en },
     address: { "@type": "PostalAddress", addressCountry: "KW" },
-    knowsAbout: services.map((s) => s.title.en),
+    knowsLanguage: ["ar", "en"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+96599039678",
+      contactType: "customer service",
+      areaServed: "KW",
+      availableLanguage: ["Arabic", "English"],
+    },
+    knowsAbout: services.map((s) => (isAr ? s.title.ar : s.title.en)),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: isAr ? "خدمات مظلات سيكدار" : "MUZALLAT SIKDAR services",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: isAr ? s.title.ar : s.title.en,
+          url: absoluteUrl(`/${locale}/services/${s.slug}`),
+        },
+      })),
+    },
+  };
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
+    url: absoluteUrl(`/${locale}`),
+    name: isAr ? site.nameAr : site.name,
+    inLanguage: locale,
+    publisher: { "@id": absoluteUrl("/#business") },
   };
 
   return (
@@ -129,7 +177,8 @@ export default async function LocaleLayout({
           <Footer />
           <FloatingContact />
         </NextIntlClientProvider>
-        <JsonLd data={localBusiness} />
+        <JsonLd data={business} />
+        <JsonLd data={website} />
       </body>
     </html>
   );

@@ -1,5 +1,17 @@
 import type { L } from "@/lib/localize";
 
+/**
+ * Canonical origin used for canonical URLs, hreflang, sitemap, Open Graph and JSON-LD.
+ * NEXT_PUBLIC_SITE_URL wins; on Vercel we fall back to the production domain so a missing
+ * variable never leaks a localhost / preview URL into search results.
+ */
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return url.replace(/\/$/, "");
+}
+
 /** Single source of truth for verified company details. Do not add unverified facts here. */
 export const site = {
   name: "MUZALLAT SIKDAR",
@@ -9,10 +21,12 @@ export const site = {
   phoneHref: "tel:+96599039678",
   whatsappHref: "https://wa.me/96599039678",
   whatsappNumber: "96599039678",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  ),
+  url: resolveSiteUrl(),
+  /** Search Console / Bing Webmaster verification tokens (optional, set in the host's env). */
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    bing: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION,
+  },
 } as const;
 
 /** WhatsApp link, optionally with a prefilled message. */

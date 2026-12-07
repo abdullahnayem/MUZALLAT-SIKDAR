@@ -9,8 +9,10 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { blogPosts, getPost } from "@/data/blog";
+import { getService } from "@/data/services";
 import { media } from "@/data/media";
 import { site } from "@/data/site";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { formatDate } from "@/lib/format";
 import { pick } from "@/lib/localize";
@@ -58,20 +60,22 @@ export default async function BlogPostPage({ params }: Props) {
   const nav = await getTranslations("nav");
   const title = pick(post.title, locale);
   const image = media[post.image];
+  const relatedService = post.service ? getService(post.service) : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title.en,
-    description: post.excerpt.en,
+    "@type": "BlogPosting",
+    headline: pick(post.title, locale),
+    description: pick(post.excerpt, locale),
     inLanguage: locale,
     datePublished: post.date,
+    dateModified: post.date,
     mainEntityOfPage: absoluteUrl(localePath(locale, `/blog/${slug}`)),
     image: absoluteUrl(image.src),
-    author: { "@type": "Organization", name: site.name },
+    author: { "@type": "Organization", name: locale === "ar" ? site.nameAr : site.name },
     publisher: {
       "@type": "Organization",
-      name: site.name,
+      name: locale === "ar" ? site.nameAr : site.name,
       logo: { "@type": "ImageObject", url: absoluteUrl("/images/brand/logo.png") },
     },
   };
@@ -115,6 +119,16 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="mt-12 border-t border-charcoal/15 pt-6 text-sm text-stone">
             {t("guidanceNote")}
           </p>
+          {relatedService && (
+            <p className="mt-8 text-lg">
+              <Link
+                href={`/services/${relatedService.slug}`}
+                className="font-medium text-gold-deep underline underline-offset-4 hover:text-charcoal"
+              >
+                {t("relatedService", { service: pick(relatedService.title, locale) })}
+              </Link>
+            </p>
+          )}
           <div className="mt-8">
             <ButtonLink href="/blog" variant="outline-dark">
               {common("backToBlog")}

@@ -71,3 +71,32 @@ export function buildMetadata({
     },
   };
 }
+
+type Crumb = { name: string; path?: string };
+
+/** schema.org BreadcrumbList. The last crumb (current page) may omit `path`. */
+export function breadcrumbJsonLd(locale: string, crumbs: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      ...(c.path ? { item: absoluteUrl(localePath(locale, c.path)) } : {}),
+    })),
+  };
+}
+
+/** schema.org FAQPage from visible question/answer pairs (must match what the page shows). */
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({
+      "@type": "Question",
+      name: i.q,
+      acceptedAnswer: { "@type": "Answer", text: i.a },
+    })),
+  };
+}

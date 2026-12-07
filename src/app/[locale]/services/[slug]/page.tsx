@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProjectCard } from "@/components/cards/ProjectCard";
 import { MediaImage } from "@/components/media/MediaImage";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { Faq } from "@/components/sections/Faq";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
@@ -10,7 +11,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { media } from "@/data/media";
 import { projectsForService } from "@/data/projects";
+import { serviceSeo } from "@/data/seo-content";
 import { getService, services } from "@/data/services";
+import { site } from "@/data/site";
 import { routing } from "@/i18n/routing";
 import { pick } from "@/lib/localize";
 import { absoluteUrl, buildMetadata, localePath } from "@/lib/seo";
@@ -34,8 +37,8 @@ export async function generateMetadata({ params }: Props) {
   return buildMetadata({
     locale,
     path: `/services/${slug}`,
-    title: pick(service.title, locale),
-    description: pick(service.short, locale),
+    title: pick(serviceSeo[service.slug].title, locale),
+    description: pick(serviceSeo[service.slug].description, locale),
     image: {
       src: hero.src,
       width: hero.width,
@@ -60,18 +63,21 @@ export default async function ServiceDetailPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.title.en,
-    alternateName: service.title.ar,
-    description: service.short.en,
+    name: pick(service.title, locale),
+    alternateName: locale === "ar" ? service.title.en : service.title.ar,
+    description: pick(serviceSeo[service.slug].description, locale),
+    inLanguage: locale,
+    serviceType: service.title.en,
     url: absoluteUrl(localePath(locale, `/services/${slug}`)),
-    areaServed: { "@type": "Country", name: "Kuwait" },
+    image: absoluteUrl(media[service.hero].src),
+    areaServed: { "@type": "Country", name: pick(site.country, locale) },
     provider: { "@id": absoluteUrl("/#business") },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: service.title.en,
+      name: pick(service.title, locale),
       itemListElement: service.offerings.map((o) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: o.title.en },
+        itemOffered: { "@type": "Service", name: pick(o.title, locale) },
       })),
     },
   };
@@ -152,6 +158,8 @@ export default async function ServiceDetailPage({ params }: Props) {
           ))}
         </div>
       </Section>
+
+      <Faq items={serviceSeo[service.slug].faqs} tone={related.length > 0 ? "sand" : "light"} />
 
       <ServicesGrid
         exclude={service.slug}

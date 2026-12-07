@@ -9,6 +9,8 @@ import { localePath } from "@/lib/seo";
 const staticPaths = ["/", "/about", "/services", "/projects", "/gallery", "/blog", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // lastModified only where we genuinely know it (blog dates); omitted elsewhere rather than faked.
+  const modified = new Map(blogPosts.map((p) => [`/blog/${p.slug}`, new Date(p.date)]));
   const paths = [
     ...staticPaths,
     ...services.map((s) => `/services/${s.slug}`),
@@ -19,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({
       url: `${site.url}${localePath(locale, path)}`,
+      lastModified: modified.get(path),
       changeFrequency: path === "/" ? ("weekly" as const) : ("monthly" as const),
       priority: path === "/" ? 1 : path.split("/").length > 2 ? 0.6 : 0.8,
       alternates: {

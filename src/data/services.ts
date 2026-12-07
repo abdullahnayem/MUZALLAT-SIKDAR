@@ -31,45 +31,45 @@ export const services: Service[] = [
   {
     slug: "pergola-solutions",
     icon: "sun",
-    title: { en: "Pergola Solutions", ar: "حلول البرغولا" },
+    title: { en: "Pergola Solutions", ar: "حلول البرجولا" },
     short: {
       en: "Garden, rooftop and retractable pergolas designed around how you use your outdoor space.",
-      ar: "برغولات للحدائق والأسطح وبرغولات قابلة للسحب، مصممة وفق طريقة استخدامكم لمساحتكم الخارجية.",
+      ar: "برجولات للحدائق والأسطح وبرجولات قابلة للسحب، مصممة وفق طريقة استخدامكم لمساحتكم الخارجية.",
     },
     description: [
       {
         en: "A well-designed pergola turns an open terrace, garden or rooftop into a space you can actually use. We design and build pergolas that suit the architecture of the property and the way the space is lived in.",
-        ar: "البرغولا المصممة بعناية تحوّل التراس أو الحديقة أو السطح المفتوح إلى مساحة يمكن استخدامها فعلياً. نصمم وننفذ برغولات تتناسب مع عمارة العقار وطريقة استخدام المكان.",
+        ar: "البرجولا المصممة بعناية تحوّل التراس أو الحديقة أو السطح المفتوح إلى مساحة يمكن استخدامها فعلياً. نصمم وننفذ برجولات تتناسب مع عمارة العقار وطريقة استخدام المكان.",
       },
       {
         en: "From fixed slatted roofs to retractable systems, each pergola is planned around the site, the level of shade you need and the finish you prefer.",
-        ar: "من الأسقف الشرائحية الثابتة إلى الأنظمة القابلة للسحب، تُخطَّط كل برغولا وفق الموقع ودرجة الظل المطلوبة والتشطيب الذي تفضلونه.",
+        ar: "من الأسقف الشرائحية الثابتة إلى الأنظمة القابلة للسحب، تُخطَّط كل برجولا وفق الموقع ودرجة الظل المطلوبة والتشطيب الذي تفضلونه.",
       },
     ],
     offerings: [
       {
-        title: { en: "Garden Pergolas", ar: "برغولات الحدائق" },
+        title: { en: "Garden Pergolas", ar: "برجولات الحدائق" },
         text: {
           en: "Shaded lounge and dining areas that sit naturally within a garden or lawn.",
           ar: "مساحات جلوس وطعام مظللة تنسجم مع الحديقة والمسطحات الخضراء.",
         },
       },
       {
-        title: { en: "Rooftop Pergolas", ar: "برغولات الأسطح" },
+        title: { en: "Rooftop Pergolas", ar: "برجولات الأسطح" },
         text: {
           en: "Usable shade for roofs and terraces, planned around the building's structure.",
           ar: "ظل عملي للأسطح والتراسات، مخطط وفق الهيكل الإنشائي للمبنى.",
         },
       },
       {
-        title: { en: "Retractable Pergolas", ar: "البرغولات القابلة للسحب" },
+        title: { en: "Retractable Pergolas", ar: "البرجولات القابلة للسحب" },
         text: {
           en: "Adjustable roof systems that let you choose between shade and open sky.",
           ar: "أنظمة أسقف قابلة للتعديل تتيح لكم الاختيار بين الظل والسماء المفتوحة.",
         },
       },
       {
-        title: { en: "Custom Pergola Designs", ar: "تصاميم برغولا مخصصة" },
+        title: { en: "Custom Pergola Designs", ar: "تصاميم برجولا مخصصة" },
         text: {
           en: "Bespoke layouts and finishes developed to match your property and brief.",
           ar: "تصاميم وتشطيبات خاصة تُطوَّر لتناسب عقاركم ومتطلباتكم.",

@@ -135,11 +135,11 @@ export const projects: Project[] = [
     slug: "slatted-pergola-led-lighting",
     title: {
       en: "Slatted Pergola with LED Lighting",
-      ar: "برغولا بشرائح وإضاءة LED",
+      ar: "برجولا بشرائح وإضاءة LED",
     },
     summary: {
       en: "A garden pergola with vertical slat screens and warm LED lighting along the roof edge and base.",
-      ar: "برغولا حديقة بحواجز شرائحية رأسية وإضاءة LED دافئة على حافة السقف والقاعدة.",
+      ar: "برجولا حديقة بحواجز شرائحية رأسية وإضاءة LED دافئة على حافة السقف والقاعدة.",
     },
     service: "pergola-solutions",
     image: "realPergolaLed",
